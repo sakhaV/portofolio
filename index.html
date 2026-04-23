@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Pribadi</title>
+  <style>
+    :root {
+      --bg: #fff7fb;
+      --bg-soft: #ffeef8;
+      --card: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(244, 114, 182, 0.18);
+      --text: #5b325f;
+      --muted: #8b5d7a;
+      --accent: #f472b6;
+      --accent-2: #c084fc;
+      --shadow: 0 20px 50px rgba(244, 114, 182, 0.14);
+      --radius: 22px;
+      --max: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(244, 114, 182, 0.20), transparent 30%),
+        radial-gradient(circle at top right, rgba(192, 132, 252, 0.18), transparent 28%),
+        linear-gradient(160deg, #fff7fb 0%, #ffeef8 50%, #fdf2f8 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      background: rgba(255, 247, 251, 0.78);
+      border-bottom: 1px solid rgba(244, 114, 182, 0.12);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .nav-links a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      transition: 0.25s ease;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      background: rgba(244, 114, 182, 0.12);
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 72px 0 42px;
+    }
+
+    .hero-card {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 36px;
+    }
+
+    .eyebrow {
+      color: #ec4899;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: #6f4c65;
+      margin-bottom: 24px;
+      max-width: 62ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(244, 114, 182, 0.24);
+    }
+
+    .btn-secondary {
+      border-color: rgba(244, 114, 182, 0.22);
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(244, 114, 182, 0.08);
+    }
+
+    .profile-photo {
+      width: min(100%, 340px);
+      aspect-ratio: 1 / 1;
+      margin-inline: auto;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 114, 182, 0.16);
+      background: linear-gradient(180deg, #fff0f7, #ffe4f1);
+      box-shadow: var(--shadow);
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    section {
+      padding: 34px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-text {
+      color: #6b4662;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 22px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(244, 114, 182, 0.14);
+    }
+
+    .timeline-year {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ec4899;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+    }
+
+    .skills-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(244, 114, 182, 0.12);
+      border: 1px solid rgba(236, 72, 153, 0.16);
+      color: #7c3a66;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .contact-item {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(244, 114, 182, 0.14);
+      color: #6b4662;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 0 56px;
+      font-size: 0.95rem;
+    }
+
+    .highlight {
+      color: #ec4899;
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .hero-card,
+      .grid-2,
+      .skills-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-card,
+      .card,
+      .timeline-item {
+        padding: 20px;
+      }
+
+      .nav-links {
+        gap: 8px;
+      }
+
+      .nav-links a {
+        padding: 8px 12px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand">Portfolio Saya</a>
+      <nav class="nav-links">
+        <a href="#profile">Profil</a>
+        <a href="#education">Riwayat Sekolah</a>
+        <a href="#experience">Pengalaman</a>
+        <a href="#skills">Keahlian</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <div class="eyebrow">PERSONAL PORTFOLIO</div>
+            <h1>M Sakha Valencia Widianto</h1>
+            <h2>Mahasiswa S1 Kecerdasan Artificial</h2>
+            <p>
+              Saya adalah <span class="highlight">sakha valencia</span>, seorang individu yang aktif,
+              adaptif, dan memiliki semangat belajar tinggi. Saya tertarik pada
+              <span class="highlight">indira</span> dan terus berusaha berkembang
+              melalui pengalaman organisasi, proyek, dan pembelajaran mandiri.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">Hubungi Saya</a>
+              <a href="#education" class="btn btn-secondary">Lihat Riwayat</a>
+            </div>
+          </div>
+
+          <div class="profile-photo">
+            <img src="file:///D:/iseng%20coding/web%20mami/images/my.jpg" alt="Foto profil" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profile">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title">Profile</h2>
+          <p class="section-subtitle"></p>
+          <p class="about-text">
+            Saya lahir di <strong>Gresik</strong> pada <strong>10 April 2007</strong>. Saat ini saya sedang menempuh pendidikan / berkarier di bidang <strong>kecerdasan Artificial</strong>.
+            Saya memiliki minat besar dalam <strong>Mengembangkan Ai untuk Negera ini</strong>, serta senang terlibat dalam kegiatan yang meningkatkan kemampuan komunikasi, kepemimpinan, kreativitas, dan kerja sama tim.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title">Riwayat Sekolah</h2>
+        <p class="section-subtitle"></p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-year">2025 - Sekarang</span>
+            <h3>UNESA</h3>
+            <p>S1 Kecerdasan Artificial</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2022 - 2025</span>
+            <h3>SMA N 1 Menganti</h3>
+            <p>SMA</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2019 - 2022</span>
+            <h3>SMP N 18 Gresik</h3>
+            <p>SMP</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2011 - 2019</span>
+            <h3>SDN 1 putat LOr</h3>
+            <p>SD</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <h2 class="section-title">Pengalaman</h2>
+        <p class="section-subtitle"></p>
+        <div class="grid-2">
+          <div class="timeline-item">
+            <span class="timeline-year">2024 - 2024</span>
+            <h3>HTS</h3>
+            <p>saya pernah deket sama cewe deket doang</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2020 - 2021</span>
+            <h3>pacaran anak smp</h3>
+            <p>saya nyoba iseng pacaran</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2022 - 2024</span>
+            <h3>jatuh cinta pandangan pertama</h3>
+            <p>damn cantik banget </p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2024 - 2026</span>
+            <h3>gamon nin hts</h3>
+            <p>kocak njir</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Keahlian</h2>
+        <p class="section-subtitle"></p>
+
+        <div class="skills-wrap">
+          <div class="card">
+            <h3>Hard Skills</h3>
+            <div class="chips">
+              <span class="chip">Microsoft Office</span>
+              <span class="chip">Canva</span>
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">Python</span>
+              <span class="chip">VS Code</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Soft Skills</h3>
+            <div class="chips">
+              <span class="chip">nyocot</span>
+              <span class="chip">tidur cepat</span>
+              <span class="chip">jago mai Game</span>
+              <span class="chip">Adaptability</span>
+              <span class="chip">Problem Solving</span>
+              <span class="chip">Discipline kali</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title">Kontak</h2>
+          <p class="section-subtitle">Ganti semua data di bawah dengan data milikmu.</p>
+          <div class="contact-list">
+            <div class="contact-item"><strong>WhatsApp:</strong> 081515356576</div>
+            <div class="contact-item"><strong>Email:</strong> sakhabuatsekolah@gmail.com</div>
+            <div class="contact-item"><strong>LinkedIn:</strong> linkedin.com/in/sakha valencia</div>
+            <div class="contact-item"><strong>Instagram:</strong> @sakha.valencia</div>
+            <div class="contact-item"><strong>TikTok:</strong> @kagakelite3</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Terima kasih telah mengunjungi portofolio saya.</p>
+      <p>© 2026 sakha valencia. Dibuat dengan cinta.</p>
+    </div>
+  </footer
